@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Feedback Form</title>
+  <style>
+    :root {
+      --navy: #17324d;
+      --navy-dark: #10263a;
+      --teal: #237b78;
+      --gold: #c99a5b;
+      --cream: #f7f4ed;
+      --white: #ffffff;
+      --text: #26384a;
+      --muted: #667684;
+      --border: #dce4e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(201, 154, 91, 0.16), transparent 28rem),
+        linear-gradient(135deg, #eef3f4 0%, var(--cream) 100%);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 3.25rem 1.25rem 6.25rem;
+      text-align: center;
+      color: var(--white);
+      background: linear-gradient(120deg, var(--navy-dark), var(--navy) 68%, var(--teal));
+    }
+
+    header h1 {
+      margin: 0 0 0.55rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      max-width: 38rem;
+      margin: 0 auto;
+      color: #dfeaec;
+      font-size: 1.05rem;
+    }
+
+    main {
+      width: min(760px, calc(100% - 2rem));
+      margin: -4.5rem auto 3rem;
+    }
+
+    form {
+      overflow: hidden;
+      padding: 1.75rem;
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: 0 18px 45px rgba(16, 38, 58, 0.14);
+    }
+
+    fieldset {
+      margin: 0 0 1.25rem;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    legend {
+      padding: 0 0.55rem;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    label {
+      display: block;
+      margin: 0.85rem 0 0.35rem;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    fieldset label {
+      display: inline-block;
+      margin: 0.25rem 1.25rem 0.35rem 0.35rem;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #cbd6dc;
+      border-radius: 6px;
+      color: var(--text);
+      background: #fbfcfc;
+      font: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select {
+      height: 46px;
+      padding: 0 0.8rem;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--teal);
+      vertical-align: middle;
+    }
+
+    textarea {
+      min-height: 150px;
+      padding: 0.75rem 0.8rem;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(35, 123, 120, 0.13);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #98a5ad;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 1.25rem;
+      padding: 0.85rem 1.25rem;
+      border: 0;
+      border-radius: 6px;
+      color: var(--white);
+      background: var(--teal);
+      box-shadow: 0 8px 18px rgba(35, 123, 120, 0.22);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      background: #1b6967;
+      box-shadow: 0 10px 22px rgba(35, 123, 120, 0.28);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 560px) {
+      header {
+        padding: 2.25rem 1rem 5.5rem;
+      }
+
+      main {
+        width: min(100% - 1rem, 760px);
+        margin-top: -3.75rem;
+      }
+
+      form {
+        padding: 1rem;
+      }
+
+      fieldset {
+        padding: 1rem;
+      }
+
+      fieldset label {
+        display: block;
+        margin: 0.35rem 0 0.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Hotel Feedback Form</h1>
+    <p>
+      Thank you for staying with us. Please provide feedback on your recent
+      stay.
+    </p>
+  </header>
+  <main>
+    <form method="POST" action="https://hotel-feedback.freecodecamp.org">
+      <fieldset>
+        <legend>Personal Information</legend>
+        <label for="full-name">Name (required):</label>
+        <input type="text" id="full-name" name="name" placeholder="e.g., John Doe" required size="20">
+
+        <label for="email">Email address (required):</label>
+        <input placeholder="example@email.com" required id="email" type="email" name="email" size="20" />
+        <label for="age">Age (optional):</label>
+        <input type="number" name="age" id="age" min="3" max="100" />
+      </fieldset>
+
+      <fieldset>
+        <legend>Was this your first time at our hotel?</legend>
+        <input id="yes-option" type="radio" name="hotel-stay" value="yes" />
+        <label for="yes-option">Yes</label>
+        <input id="no-option" type="radio" name="hotel-stay" value="no" />
+        <label for="no-option">No</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>
+          Why did you choose to stay at our hotel? (Check all that apply)
+        </legend>
+
+        <input type="checkbox" id="ads" name="choice" value="ads" />
+        <label for="ads">Social Media Ads</label>
+
+        <input type="checkbox" id="recommendation" name="choice" value="recommendation" />
+        <label for="recommendation">Personal Recommendation</label>
+
+        <input type="checkbox" id="location" name="choice" value="location" />
+        <label for="location">Location</label>
+
+        <input checked type="checkbox" id="reputation" name="choice" value="reputation" />
+        <label for="reputation">Reputation</label>
+
+        <input type="checkbox" id="price" name="choice" value="price" />
+        <label for="price">Price</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Ratings</legend>
+
+        <label for="service">How was the service?</label>
+
+        <select name="service" id="service">
+          <option value="poor">Poor</option>
+          <option value="satisfactory">Satisfactory</option>
+          <option value="good">Good</option>
+          <option value="very-good">Very Good</option>
+          <option selected value="excellent">Excellent</option>
+        </select>
+
+        <label for="food">How was the food?</label>
+
+        <select name="food" id="food">
+          <option value="poor">Poor</option>
+          <option value="satisfactory">Satisfactory</option>
+          <option value="good">Good</option>
+          <option value="very-good">Very Good</option>
+          <option selected value="excellent">Excellent</option>
+        </select>
+      </fieldset>
+
+      <label for="comments">Other Comments?</label>
+      <textarea cols="30" rows="10" name="comments" id="comments"></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </main>
+</body>
+
+</html>
